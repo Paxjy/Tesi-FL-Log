@@ -1,0 +1,147 @@
+gen_total_dataset.py:
+
+Combined dataset before balancing. Total rows: 2071657
+Label distribution before balancing:
+output
+0    2002747
+1      68910
+Name: count, dtype: int64
+Target 'Attack' (1) count: 68910
+Target 'Normal' (0) count: 103365
+
+Operation completed! The balanced dataset has been saved to: dataset.csv
+Label distribution after balancing:
+output
+0    103365
+1     68910
+Name: count, dtype: int64
+
+Creating subset dataset from file: dataset.csv
+Target 'Attack' (1) count for subset: 13782
+Target 'Normal' (0) count for subset: 20673
+Dataset subset (20%) created and saved to: dataset_subset.csv
+Label distribution in the subset:
+output
+0    20673
+1    13782
+
+
+--------------------------------------------------------
+
+train.py:
+
+Consumo energetico: 540W x 14m12s
+
+1 epoca:
+{'eval_loss': 0.04928772523999214, 'eval_accuracy': 0.991583224495719, 'eval_f1': 0.9915790992646412, 'eval_precision': 0.9915861251632311, 'eval_recall': 0.991583224495719, 'eval_runtime': 10.6681, 'eval_samples_per_second': 645.945, 'eval_steps_per_second': 40.401, 'epoch': 1.0}  
+
+2 epoche:
+{'eval_loss': 0.04594862088561058, 'eval_accuracy': 0.9921636917718764, 'eval_f1': 0.9921598510394936, 'eval_precision': 0.9921671685308598, 'eval_recall': 0.9921636917718764, 'eval_runtime': 10.6706, 'eval_samples_per_second': 645.791, 'eval_steps_per_second': 40.391, 'epoch': 2.0}
+
+3 epoche:
+{'eval_loss': 0.041688401252031326, 'eval_accuracy': 0.9931795095051517, 'eval_f1': 0.9931784737940688, 'eval_precision': 0.9931785275035919, 'eval_recall': 0.9931795095051517, 'eval_runtime': 10.6688, 'eval_samples_per_second': 645.901, 'eval_steps_per_second': 40.398, 'epoch': 3.0}       
+
+4 epoche:
+{'eval_loss': 0.046272292733192444, 'eval_accuracy': 0.9925990422289943, 'eval_f1': 0.9925965581180856, 'eval_precision': 0.9925993472979743, 'eval_recall': 0.9925990422289943, 'eval_runtime': 10.666, 'eval_samples_per_second': 646.073, 'eval_steps_per_second': 40.409, 'epoch': 4.0}
+
+5 epoche:
+{'eval_loss': 0.04576626047492027, 'eval_accuracy': 0.9925990422289943, 'eval_f1': 0.9925974663643281, 'eval_precision': 0.9925980249265688, 'eval_recall': 0.9925990422289943, 'eval_runtime': 10.6656, 'eval_samples_per_second': 646.096, 'eval_steps_per_second': 40.41, 'epoch': 5.0}
+------------------------------------------
+
+train_federated.py
+
+Consumo energetico: 560W x 17m2s 
+
+INFO :      	History (loss, centralized):
+INFO :      		round 0: 0.7670177510332342
+INFO :      		round 1: 0.05927739169323285
+INFO :      		round 2: 0.05992482510112278
+INFO :      		round 3: 0.05779103575957174
+INFO :      		round 4: 0.0577575802185039
+INFO :      		round 5: 0.05315993263239253
+INFO :      	History (metrics, centralized):
+INFO :      	{'accuracy': [(0, np.float64(0.39994195327238424)),
+INFO :      	              (1, np.float64(0.9881004208387753)),
+INFO :      	              (2, np.float64(0.9876650703816572)),
+INFO :      	              (3, np.float64(0.9889711217530112)),
+INFO :      	              (4, np.float64(0.9895515890291685)),
+INFO :      	              (5, np.float64(0.9905674067624438))],
+INFO :      	 'f1': [(0, 0.22851456892685623),
+INFO :      	        (1, 0.9880938493750306),
+INFO :      	        (2, 0.9876594070439587),
+INFO :      	        (3, 0.9889629630312716),
+INFO :      	        (4, 0.9895418824685576),
+INFO :      	        (5, 0.990559538434192)],
+INFO :      	 'precision': [(0, 0.15995356598733),
+INFO :      	               (1, 0.9881013406293374),
+INFO :      	               (2, 0.9876635012270754),
+INFO :      	               (3, 0.9889798471625727),
+INFO :      	               (4, 0.9895713596123125),
+INFO :      	               (5, 0.99058343248854)],
+INFO :      	 'recall': [(0, 0.39994195327238424),
+INFO :      	            (1, 0.9881004208387753),
+INFO :      	            (2, 0.9876650703816572),
+INFO :      	            (3, 0.9889711217530112),
+INFO :      	            (4, 0.9895515890291685),
+INFO :      	            (5, 0.9905674067624438)]}
+
+----------------------------------------------------
+
+eval.py:
+
+Consumo: 550W 
+
+Using CUDA backend.
+Loading models and tokenizer...
+Models and tokenizer loaded successfully.
+Loading and sampling 100000 lines from the dataset...
+Data sampled successfully.
+Evaluating Model 1...
+Evaluating Model 2...
+
+--- Comparison Results ---
+Model 1: Correct predictions = 99263/100000 (99.26%) | Evaluation Time: 513.90s
+Model 2: Correct predictions = 98969/100000 (98.97%) | Evaluation Time: 513.71s
+
+--- Detailed Error Analysis ---
+Model 1:
+  Not recognized attacks (False Negatives): 429/40125 (1.07%)
+  False Positives: 308/59875 (0.51%)
+
+Model 2:
+  Not recognized attacks (False Negatives): 717/40125 (1.79%)
+  False Positives: 314/59875 (0.52%)
+
+--- Final Conclusion ---
+Model 1 performs better on this sample.
+
+
+------------------------------------------------------
+
+eval.py MAC
+
+Cosumo: 55W
+
+Using Apple Silicon MPS backend.
+Loading models and tokenizer...
+Models and tokenizer loaded successfully.
+Loading and sampling 5000 lines from the dataset...
+Data sampled successfully.
+Evaluating Model 1...
+Evaluating Model 2...
+
+--- Comparison Results ---
+Model 1: Correct predictions = 4966/5000 (99.32%) | Evaluation Time: 97.57s
+Model 2: Correct predictions = 4911/5000 (98.22%) | Evaluation Time: 86.71s
+
+--- Detailed Error Analysis ---
+Model 1:
+  Not recognized attacks (False Negatives): 25/2031 (1.23%)
+  False Positives: 9/2969 (0.30%)
+
+Model 2:
+  Not recognized attacks (False Negatives): 83/2031 (4.09%)
+  False Positives: 6/2969 (0.20%)
+
+--- Final Conclusion ---
+Model 1 performs better on this sample.

@@ -1,0 +1,12 @@
+https://www.unb.ca/cic/datasets/ids.html
+
+
+Day, Date, Description, Size (GB)
+
+    Friday, 11/6/2010, Normal Activity. No malicious activity, 16.1
+    Saturday, 12/6/2010, Normal Activity. No malicious activity, 4.22
+    Sunday, 13/6/2010, Infiltrating the network from inside + Normal Activity, 3.95
+    Monday, 14/6/2010, HTTP Denial of Service + Normal Activity, 6.85
+    Tuesday, 15/6/2010, Distributed Denial of Service using an IRC Botnet, 23.4
+    Wednesday, 16/6/2010, Normal Activity. No malicious activity, 17.6
+    Thursday, 17/6/2010, Brute Force SSH + Normal Activity, 12.3
